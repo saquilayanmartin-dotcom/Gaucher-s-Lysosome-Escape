@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lysosome Rescue: Quiz - Educational Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1628 0%, #0c2b3e 50%, #051a2a 100%);
+      color: #d0e8ff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: linear-gradient(90deg, rgba(10, 22, 40, 0.95), rgba(12, 43, 62, 0.95));
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
+      z-index: 100;
+    }
+
+    nav .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      height: 45px;
+      width: auto;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #a0d8ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Quiz Section */
+    #quiz-section {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 237, 78, 0.05) 100%);
+      border-top: 2px solid rgba(255, 215, 0, 0.2);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+      min-height: 100vh;
+    }
+
+    #quiz-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #ffd700;
+      margin-bottom: 50px;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+
+    #quizWrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    #quizMainScreen {
+      display: block;
+    }
+
+    #quizMainScreen > div {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 237, 78, 0.1));
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 14px;
+      padding: 40px;
+    }
+
+    #quizMainScreen h3 {
+      color: #ffd700;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.5rem;
+    }
+
+    #quizMainScreen > div > p {
+      text-align: center;
+      color: #a0d8ff;
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    #questionText {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      color: #ffd700;
+    }
+
+    #optionsContainer {
+      margin-bottom: 20px;
+    }
+
+    #optionsContainer button {
+      width: 100%;
+      padding: 14px;
+      text-align: left;
+      background: rgba(255, 215, 0, 0.1);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      color: #d0d8ff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    #optionsContainer button:hover {
+      background: rgba(255, 215, 0, 0.15);
+      border-color: #ffd700;
+      color: #ffd700;
+    }
+
+    #feedbackText {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 215, 0, 0.05);
+      border-left: 3px solid #ffd700;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #d0d8ff;
+    }
+
+    #nextQuestionBtn {
+      margin-top: 20px;
+      padding: 12px 28px;
+      border: 2px solid #00ffcc;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ccaa, #00ffcc);
+      color: #051a2a;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    }
+
+    #nextQuestionBtn:hover {
+      background: linear-gradient(135deg, #00ffcc, #00ddff);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 255, 204, 0.5);
+    }
+
+    #quizResultsScreen {
+      display: none;
+      background: linear-gradient(135deg, rgba(0, 255, 100, 0.1), rgba(0, 200, 150, 0.1));
+      border: 2px solid rgba(0, 255, 100, 0.3);
+      border-radius: 14px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    #quizResultsScreen h3 {
+      color: #00ffcc;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    #quizScore {
+      color: #ffd700;
+      font-weight: bold;
+      font-size: 1.6rem;
+    }
+
+    #quizMessage {
+      margin: 25px 0;
+      font-size: 1rem;
+      color: #00ffcc;
+    }
+
+    .result-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .result-buttons button {
+      padding: 14px 28px;
+      border: 2px solid #00ffcc;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ccaa, #00ffcc);
+      color: #051a2a;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    }
+
+    .result-buttons button:hover {
+      background: linear-gradient(135deg, #00ffcc, #00ddff);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 255, 204, 0.5);
+    }
+
+    #backToHomeBtn {
+      background: transparent !important;
+      color: #ffd700 !important;
+      border: 2px solid #ffd700 !important;
+    }
+
+    footer {
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+      border-top: 2px solid rgba(0, 255, 204, 0.2);
+      padding: 50px 20px 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer p {
+      color: #7a9fbf;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 15px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-title">
+        <!-- school logo removed -->
+        🧬 Lysosome Rescue
+      </div>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./Game.html">Play Game</a></li>
+        <li><a href="./Quiz.html">Quiz</a></li>
+        <li><a href="./info.html">Learn More</a></li>
+        <li><a href="./references.html">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Quiz Section -->
+  <div id="quiz-section">
+    <div class="container">
+      <h2>📚 Knowledge Quiz</h2>
+      
+      <div id="quizWrapper">
+        <!-- Quiz Screen -->
+        <div id="quizMainScreen">
+          <div>
+            <h3>Gaucher's Disease & Lysosomes Quiz</h3>
+            <p>Test your understanding of the disease, biology, and treatments!</p>
+            
+            <div id="quizContent" style="text-align: left;">
+              <div id="questionContainer" style="margin-bottom: 25px;">
+                <p id="questionText"></p>
+                <div id="optionsContainer"></div>
+              </div>
+              <div style="margin-top: 25px;">
+                <span style="color: #a0d8ff; font-size: 0.95rem;">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">25</span></span>
+              </div>
+              <div id="feedbackText" style="margin-top: 20px; padding: 15px; background: rgba(255, 215, 0, 0.05); border-left: 3px solid #ffd700; border-radius: 6px; font-size: 0.9rem; color: #d0d8ff;"></div>
+              <div style="text-align: right; margin-top: 20px;">
+                <button id="nextQuestionBtn">Next Question</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Results Screen -->
+        <div id="quizResultsScreen">
+          <h3>Quiz Complete! 🎓</h3>
+          <p style="font-size: 1.4rem; margin: 20px 0; color: #a0d8ff;">Your Score: <span id="quizScore">0</span>/<span id="quizTotal">25</span></p>
+          <p style="font-size: 1rem; color: #a0d8ff; margin-bottom: 10px;" id="quizPercentage"></p>
+          <p id="quizMessage" style="margin: 25px 0; font-size: 1rem; color: #00ffcc;"></p>
+          <div class="result-buttons">
+            <button id="retakeQuizBtn">Retake Quiz</button>
+            <button id="backToHomeBtn">Back to Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Lysosome Rescue: Gaucher Crisis</strong></p>
+      <p>An Interactive Educational Web Game for Biology Students</p>
+      <div style="color: #5a7f9f; font-size: 0.9rem; margin-top: 15px;">
+        <p>🧪 STEM Education Project | Cellular and Molecular Biology</p>
+        <p style="margin-top: 10px;">Created with ❤️ for Science Education</p>
+        <p style="margin-top: 15px; color: #4a5f7f;">© 2026 Lysosome Rescue Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QUIZ JAVASCRIPT -->
+  <script>
+    const quizQuestions = [
+      {
+        question: "What is the primary enzyme deficient in Gaucher's Disease?",
+        options: ["Amylase", "Glucocerebrosidase", "Lactase", "Protease"],
+        correct: 1,
+        explanation: "Glucocerebrosidase (also called β-glucosidase) is the enzyme missing or defective in Gaucher's Disease."
+      },
+      {
+        question: "Which organelle is primarily affected in Gaucher's Disease?",
+        options: ["Mitochondria", "Lysosome", "Golgi Apparatus", "Endoplasmic Reticulum"],
+        correct: 1,
+        explanation: "Lysosomes are the cellular compartments where glucocerebrosidase normally breaks down fatty substances."
+      },
+      {
+        question: "What substance accumulates in Gaucher cells?",
+        options: ["Glucose", "Glucocerebroside (lipid)", "Protein", "DNA"],
+        correct: 1,
+        explanation: "Glucocerebroside, a fatty lipid, accumulates because the enzyme cannot break it down efficiently."
+      },
+      {
+        question: "Which gene mutation causes Gaucher's Disease?",
+        options: ["HEXA gene", "GBA gene", "CFTR gene", "HTT gene"],
+        correct: 1,
+        explanation: "Mutations in the GBA gene lead to deficiency of the glucocerebrosidase enzyme."
+      },
+      {
+        question: "What is the inheritance pattern of Type 1 Gaucher's Disease?",
+        options: ["Autosomal dominant", "Autosomal recessive", "X-linked", "Mitochondrial"],
+        correct: 1,
+        explanation: "Gaucher's Disease is inherited in an autosomal recessive pattern, requiring two copies of the mutant gene."
+      },
+      {
+        question: "Which type of Gaucher's Disease is the most common?",
+        options: ["Type 1", "Type 2", "Type 3", "Type 4"],
+        correct: 0,
+        explanation: "Type 1 is the most common form, accounting for 90% of cases, and does not involve the nervous system."
+      },
+      {
+        question: "What is the primary role of lysosomes?",
+        options: ["Protein synthesis", "Cellular waste breakdown and digestion", "Energy production", "Cell division"],
+        correct: 1,
+        explanation: "Lysosomes contain digestive enzymes that break down cellular waste, dead organelles, and pathogens."
+      },
+      {
+        question: "Which organs are commonly enlarged in Gaucher's Disease?",
+        options: ["Heart and lungs", "Spleen and liver", "Kidneys and pancreas", "Brain and thyroid"],
+        correct: 1,
+        explanation: "Accumulation of Gaucher cells causes hepatosplenomegaly (enlarged spleen and liver)."
+      },
+      {
+        question: "What is Enzyme Replacement Therapy (ERT)?",
+        options: ["Replacing defective genes with healthy ones", "Injecting functional enzymes to break down accumulated lipids", "Removing the spleen", "Antibiotics to kill bacteria"],
+        correct: 1,
+        explanation: "ERT involves administering functional glucocerebrosidase to break down accumulated glucocerebroside."
+      },
+      {
+        question: "What does SRT stand for?",
+        options: ["Severe Treatment Response", "Substrate Reduction Therapy", "Systematic Repair Treatment", "Symptom Response Test"],
+        correct: 1,
+        explanation: "SRT reduces the production of glucocerebroside, lowering the burden on diseased cells."
+      },
+      {
+        question: "In which ethnic group is Gaucher's Disease most prevalent?",
+        options: ["East Asian", "Ashkenazi Jewish", "Native American", "Sub-Saharan African"],
+        correct: 1,
+        explanation: "Ashkenazi Jewish individuals have the highest prevalence, about 1 in 850 people."
+      },
+      {
+        question: "What percentage of people with the Gaucher gene mutation develop symptoms?",
+        options: ["100%", "Less than 30%", "50-70%", "90%"],
+        correct: 1,
+        explanation: "Only a small percentage of people with two mutant GBA genes actually develop symptoms (incomplete penetrance)."
+      },
+      {
+        question: "Which symptom is NOT typical of Gaucher's Disease Type 1?",
+        options: ["Bone pain", "Cognitive decline", "Anemia", "Fatigue"],
+        correct: 1,
+        explanation: "Type 1 Gaucher's Disease does not typically involve cognitive decline; that occurs in neurological types (2 and 3)."
+      },
+      {
+        question: "At what age does Type 1 Gaucher's Disease typically appear?",
+        options: ["Before age 1", "Between ages 2-10", "Adolescence", "Can appear at any age"],
+        correct: 3,
+        explanation: "Type 1 can present in childhood or later in life, making it highly variable in presentation."
+      },
+      {
+        question: "What is the function of lysosomes?",
+        options: ["Store glucose for energy", "Break down cellular waste using enzymes", "Transport proteins", "Store calcium"],
+        correct: 1,
+        explanation: "Lysosomes use hydrolytic enzymes to digest waste materials, bacteria, and damaged organelles."
+      },
+      {
+        question: "How many copies of the mutant GBA gene are needed to have Gaucher's Disease?",
+        options: ["One copy", "Two copies", "Three copies", "Depends on the mutation"],
+        correct: 1,
+        explanation: "Since Gaucher's Disease is autosomal recessive, individuals must inherit two mutant copies (one from each parent)."
+      },
+      {
+        question: "What causes the accumulation of waste in Gaucher's Disease?",
+        options: ["Increased production of glucocerebroside", "Defective enzyme cannot break it down", "Damaged lysosomes", "Immune system attacks"],
+        correct: 1,
+        explanation: "The defective or missing glucocerebrosidase enzyme cannot break down glucocerebroside efficiently."
+      },
+      {
+        question: "What are Gaucher cells?",
+        options: ["Cancer cells", "Immune cells that produce antibodies", "Macrophages filled with accumulated glucocerebroside", "Red blood cells"],
+        correct: 2,
+        explanation: "Gaucher cells are lipid-laden macrophages that accumulate in tissues due to the enzyme deficiency."
+      },
+      {
+        question: "Which treatment approach involves reducing substrate production?",
+        options: ["Gene therapy", "Bone marrow transplant", "Substrate Reduction Therapy (SRT)", "Dialysis"],
+        correct: 2,
+        explanation: "SRT inhibits the first step in glucocerebroside synthesis, reducing the burden on cells."
+      },
+      {
+        question: "What bone problems can Gaucher's Disease cause?",
+        options: ["Osteoporosis and pathological fractures", "Only rickets", "Muscle weakness only", "No bone involvement"],
+        correct: 0,
+        explanation: "Bone infiltration by Gaucher cells causes osteoporosis, bone pain, and pathological fractures."
+      },
+      {
+        question: "Is there a cure for Gaucher's Disease?",
+        options: ["Yes, antibiotics cure it", "Yes, with ERT alone", "Not currently, but treatments manage symptoms", "No treatments exist"],
+        correct: 2,
+        explanation: "There is no cure yet, but ERT and SRT effectively manage symptoms and slow disease progression."
+      },
+      {
+        question: "What is the relationship between lysosomes and cellular health?",
+        options: ["Lysosomes cause disease", "Healthy lysosomes are essential for cellular waste management and survival", "Lysosomes store energy", "No important function"],
+        correct: 1,
+        explanation: "Proper lysosomal function is critical for cell health; without it, toxic waste accumulates and cells die."
+      },
+      {
+        question: "How is Gaucher's Disease diagnosed?",
+        options: ["Blood tests", "Enzyme activity assays and genetic testing", "X-rays only", "Physical examination only"],
+        correct: 1,
+        explanation: "Low glucocerebrosidase enzyme activity in blood cells and GBA gene mutations confirm diagnosis."
+      },
+      {
+        question: "What is a major complication in untreated Gaucher's Disease?",
+        options: ["Temporary fatigue", "Organ failure due to lipid accumulation", "Hair loss", "All symptoms resolve spontaneously"],
+        correct: 1,
+        explanation: "Untreated accumulation leads to organ enlargement, bone disease, and potentially organ failure."
+      },
+      {
+        question: "Which medication is an example of ERT?",
+        options: ["Imiglucerase", "Ibuprofen", "Aspirin", "Vitamins"],
+        correct: 0,
+        explanation: "Imiglucerase is a recombinant glucocerebrosidase used in Enzyme Replacement Therapy."
+      }
+    ];
+
+    function shuffleQuizOptions() {
+      quizQuestions.forEach(question => {
+        const correctAnswer = question.options[question.correct];
+        for (let i = question.options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [question.options[i], question.options[j]] = [question.options[j], question.options[i]];
+        }
+        question.correct = question.options.indexOf(correctAnswer);
+      });
+    }
+
+    shuffleQuizOptions();
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let selectedAnswers = [];
+    let quizAnswered = false;
+
+    const quizMainScreen = document.getElementById("quizMainScreen");
+    const quizResultsScreen = document.getElementById("quizResultsScreen");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+    const currentQuestionSpan = document.getElementById("currentQuestion");
+    const totalQuestionsSpan = document.getElementById("totalQuestions");
+    const feedbackText = document.getElementById("feedbackText");
+    const retakeQuizBtn = document.getElementById("retakeQuizBtn");
+    const backToHomeBtn = document.getElementById("backToHomeBtn");
+
+    totalQuestionsSpan.textContent = quizQuestions.length;
+
+    function displayQuestion() {
+      const currentQ = quizQuestions[currentQuizIndex];
+      questionText.textContent = currentQ.question;
+      optionsContainer.innerHTML = "";
+      quizAnswered = false;
+      feedbackText.textContent = "";
+      nextQuestionBtn.textContent = currentQuizIndex === quizQuestions.length - 1 ? "Finish Quiz" : "Next Question";
+      currentQuestionSpan.textContent = currentQuizIndex + 1;
+
+      currentQ.options.forEach((option, index) => {
+        const optionDiv = document.createElement("div");
+        optionDiv.style.cssText = "margin-bottom: 15px;";
+        optionDiv.innerHTML = `
+          <button id="option-${index}">
+            ${String.fromCharCode(65 + index)}) ${option}
+          </button>
+        `;
+        optionsContainer.appendChild(optionDiv);
+        document.getElementById(`option-${index}`).addEventListener("click", () => selectAnswer(index));
+      });
+    }
+
+    function selectAnswer(index) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      selectedAnswers[currentQuizIndex] = index;
+      const currentQ = quizQuestions[currentQuizIndex];
+
+      const buttons = optionsContainer.querySelectorAll("button");
+      buttons.forEach((btn, idx) => {
+        if (idx === currentQ.correct) {
+          btn.style.background = "rgba(0, 255, 100, 0.4)";
+          btn.style.borderColor = "#00ff64";
+          btn.style.color = "#00ff64";
+        } else if (idx === index && index !== currentQ.correct) {
+          btn.style.background = "rgba(255, 100, 100, 0.4)";
+          btn.style.borderColor = "#ff6464";
+          btn.style.color = "#ff6464";
+        }
+        btn.style.cursor = "default";
+      });
+
+      if (index === currentQ.correct) {
+        quizScore++;
+        feedbackText.innerHTML = "<span style='color: #00ff64; font-weight: bold;'>✓ Good Job!</span> " + currentQ.explanation;
+        feedbackText.style.color = "#00ff64";
+        feedbackText.style.borderLeftColor = "#00ff64";
+      } else {
+        const correctAnswer = currentQ.options[currentQ.correct];
+        feedbackText.innerHTML = "<span style='color: #ff6464; font-weight: bold;'>✗ Incorrect.</span> The correct answer is <span style='color: #ffeb3b;'><b>" + String.fromCharCode(65 + currentQ.correct) + ") " + correctAnswer + "</b></span>. " + currentQ.explanation;
+        feedbackText.style.color = "#d0d8ff";
+        feedbackText.style.borderLeftColor = "#ff6464";
+      }
+    }
+
+    nextQuestionBtn.addEventListener("click", () => {
+      if (!quizAnswered) {
+        alert("Please select an answer first!");
+        return;
+      }
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex++;
+        displayQuestion();
+      } else {
+        showQuizResults();
+      }
+    });
+
+    function showQuizResults() {
+      quizMainScreen.style.display = "none";
+      quizResultsScreen.style.display = "block";
+      const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+      document.getElementById("quizScore").textContent = quizScore;
+      document.getElementById("quizTotal").textContent = quizQuestions.length;
+      document.getElementById("quizPercentage").textContent = "Percentage: " + percentage + "%";
+
+      let message = "";
+      if (percentage === 100) {
+        message = "🏆 Perfect Score! You are a Gaucher's Disease expert!";
+      } else if (percentage >= 80) {
+        message = "🎓 Excellent! You have a strong understanding of Gaucher's Disease!";
+      } else if (percentage >= 60) {
+        message = "📚 Good job! Consider reviewing the information to deepen your knowledge.";
+      } else if (percentage >= 40) {
+        message = "🔬 Nice try! Review the information to strengthen your knowledge.";
+      } else {
+        message = "📖 Keep learning! Visit the Learn More section to study more about Gaucher's Disease.";
+      }
+      document.getElementById("quizMessage").textContent = message;
+    }
+
+    retakeQuizBtn.addEventListener("click", () => {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      selectedAnswers = [];
+      quizResultsScreen.style.display = "none";
+      quizMainScreen.style.display = "block";
+      displayQuestion();
+    });
+
+    backToHomeBtn.addEventListener("click", () => {
+      window.location.href = "./index.html";
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+      displayQuestion();
+    });
+  </script>
+</body>
+</html>

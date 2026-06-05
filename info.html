@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gaucher's Disease - Lysosome Rescue Educational Info</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1628 0%, #0c2b3e 50%, #051a2a 100%);
+      color: #d0e8ff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: linear-gradient(90deg, rgba(10, 22, 40, 0.95), rgba(12, 43, 62, 0.95));
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
+      z-index: 100;
+    }
+
+    nav .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      height: 45px;
+      width: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #a0d8ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00ffcc, #00aaff);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(180deg, rgba(0, 255, 204, 0.05) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      background: linear-gradient(120deg, #00ffcc, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #a0d8ff;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 60px 20px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(12, 43, 62, 0.3));
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0, 255, 204, 0.05);
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: #00ffcc;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+      border-left: 4px solid #00ffcc;
+      padding-left: 15px;
+    }
+
+    .section h3 {
+      font-size: 1.3rem;
+      color: #00ddff;
+      margin-top: 25px;
+      margin-bottom: 12px;
+    }
+
+    .section p {
+      color: #c0deff;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .subsection {
+      margin-left: 20px;
+      padding: 20px;
+      background: rgba(0, 255, 204, 0.05);
+      border-left: 3px solid #00aaff;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    .subsection strong {
+      color: #00ffcc;
+    }
+
+    /* Education Article Card */
+    .article-card {
+      background: linear-gradient(135deg, rgba(0, 204, 204, 0.1), rgba(0, 100, 150, 0.1));
+      border: 2px solid #00ffcc;
+      border-radius: 16px;
+      padding: 40px;
+      margin: 60px 20px;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.15);
+      animation: slideUp 0.6s ease-out 0.2s both;
+    }
+
+    .article-card h2 {
+      color: #00ffcc;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      text-align: center;
+      border: none;
+      padding: 0;
+    }
+
+    .article-card p {
+      font-size: 1.05rem;
+      color: #a0d8ff;
+      line-height: 1.8;
+    }
+
+    /* Quick Facts Section */
+    .quick-facts {
+      padding: 60px 20px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 255, 204, 0.03) 100%);
+      margin-top: 40px;
+    }
+
+    .quick-facts h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #00ffcc;
+      margin-bottom: 50px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .fact-card {
+      background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 170, 255, 0.1));
+      border: 2px solid rgba(0, 255, 204, 0.4);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.05);
+      animation: popIn 0.5s ease-out both;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .fact-card:nth-child(1) { animation-delay: 0s; }
+    .fact-card:nth-child(2) { animation-delay: 0.1s; }
+    .fact-card:nth-child(3) { animation-delay: 0.2s; }
+    .fact-card:nth-child(4) { animation-delay: 0.3s; }
+    .fact-card:nth-child(5) { animation-delay: 0.4s; }
+    .fact-card:nth-child(6) { animation-delay: 0.5s; }
+
+    .fact-card:hover {
+      background: linear-gradient(135deg, rgba(0, 255, 204, 0.2), rgba(0, 170, 255, 0.2));
+      border-color: #00ffcc;
+      transform: translateY(-8px);
+      box-shadow: 0 8px 30px rgba(0, 255, 204, 0.2);
+    }
+
+    .fact-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .fact-card h3 {
+      color: #00ffcc;
+      margin-bottom: 10px;
+      border: none;
+      padding: 0;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+    }
+
+    .fact-card p {
+      color: #a0d8ff;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+      border-top: 2px solid rgba(0, 255, 204, 0.2);
+      padding: 50px 20px 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer p {
+      color: #7a9fbf;
+      margin-bottom: 10px;
+    }
+
+    .footer-credits {
+      color: #5a7f9f;
+      font-size: 0.9rem;
+      margin-top: 15px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section {
+        padding: 25px;
+      }
+
+      .section h2 {
+        font-size: 1.5rem;
+      }
+
+      nav .nav-container {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .facts-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .article-card {
+        margin: 40px 20px;
+        padding: 25px;
+      }
+
+      .article-card h2 {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .section {
+        margin-bottom: 40px;
+      }
+
+      .section h2 {
+        font-size: 1.2rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .facts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-title">
+        <!-- school logo removed -->
+        🧬 Lysosome Rescue
+      </div>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./Game.html">Play Game</a></li>
+        <li><a href="./Quiz.html">Quiz</a></li>
+        <li><a href="./info.html">Disease Info</a></li>
+        <li><a href="./references.html">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="container">
+      <h1>Gaucher's Disease: Lysosome Dysfunction</h1>
+      <p>Understanding a lysosomal storage disorder through interactive learning and scientific exploration</p>
+    </div>
+  </div>
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+
+      <div class="section">
+        <h2>Introduction</h2>
+        <p>
+          Gaucher’s Disease is a rare inherited disorder classified as a lysosomal storage disease (National Institute of Neurological Disorders and Stroke [NINDS], n.d.). It occurs when lysosomes cannot properly break down certain lipid substances due to an enzyme deficiency (MedlinePlus Genetics, n.d.). Lysosomes are important organelles responsible for digesting waste materials and recycling cellular components (Alberts et al., 2022). When lysosomal enzymes are defective or missing, waste products accumulate inside the cell and disrupt normal cellular function (Platt et al., 2018). Gaucher’s Disease is an important example of how organelle dysfunction can lead to major health complications affecting the entire body (Mayo Clinic, n.d.).
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Background of the Disease</h2>
+        <h3>Organelle Involved (Lysosome)</h3>
+        <p>
+          The lysosome is a membrane-bound organelle responsible for breaking down and recycling macromolecules such as proteins, carbohydrates, and lipids through hydrolytic enzymes. It contains acidic enzymes that work best in a low pH environment, which is maintained by proton pumps in the lysosomal membrane. Lysosomes are essential for cellular homeostasis because they remove damaged organelles and break down waste products through a process known as autophagy. When lysosomes function normally, they prevent the accumulation of toxic substances inside cells and support normal metabolism. Because of this critical role, lysosomal dysfunction can lead to severe metabolic disorders known as lysosomal storage diseases (Alberts et al., 2022).
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Causes and Effects</h2>
+        <h3>Causes</h3>
+        <p>
+          Gaucher’s Disease is caused by mutations in the GBA1 gene, which encodes the lysosomal enzyme glucocerebrosidase. This enzyme is responsible for catalyzing the hydrolysis of glucocerebroside into glucose and ceramide within the lysosome (MedlinePlus Genetics, n.d.; Grabowski, 2012). The disorder follows an autosomal recessive inheritance pattern, requiring two mutated copies of the gene for disease manifestation (Mayo Clinic, n.d.; MedlinePlus Genetics, n.d.).
+        </p>
+
+        <h3>Effects</h3>
+        <p>
+          The primary effect of Gaucher’s Disease is the formation of Gaucher cells, which are macrophages enlarged due to lysosomes filled with accumulated glucocerebroside. These cells progressively infiltrate various tissues (Stirnemann et al., 2017; NINDS, n.d.). In the liver and spleen, the accumulation of Gaucher cells leads to hepatosplenomegaly (Mayo Clinic, n.d.; NORD, n.d.). In the bone marrow, infiltration disrupts hematopoiesis, resulting in anemia and thrombocytopenia (MedlinePlus Genetics, n.d.; NINDS, n.d.). Skeletal complications arise as Gaucher cells interfere with normal bone remodeling and blood supply, leading to osteopenia, bone pain, and fractures (Grabowski, 2012; Stirnemann et al., 2017).
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Cases in the World / Philippines</h2>
+        <p>
+          Gaucher’s Disease is considered rare worldwide, but it is one of the most common lysosomal storage disorders. It is especially prevalent among individuals of Ashkenazi Jewish descent. Globally, the prevalence is estimated to occur in approximately 1 in 40,000 to 1 in 60,000 individuals in the general population. In the Philippines, confirmed cases exist but the disorder remains rare and may be underreported due to limited access to specialized diagnostic testing (NORD, n.d.; Mayo Clinic, n.d.).
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Prevalence / Chances of Having the Disease</h2>
+        <p>
+          Gaucher’s Disease follows an autosomal recessive inheritance pattern. If both parents are carriers, there is a 25% chance the child will develop the disease, a 50% chance the child will be a carrier, and a 25% chance the child will inherit two normal genes (MedlinePlus Genetics, n.d.; NINDS, n.d.).
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Treatment Options</h2>
+        <p>
+          Although Gaucher’s Disease has no permanent cure, several treatments can help manage the symptoms (Mayo Clinic, n.d.). The most common treatment is enzyme replacement therapy (ERT), which provides artificial glucocerebrosidase through intravenous infusions (NINDS, n.d.). ERT can reduce liver and spleen enlargement, improve anemia, and lessen bone complications (NORD, n.d.). Another option is substrate reduction therapy (SRT), which works by decreasing the production of glucocerebroside so that less lipid accumulates in lysosomes (NINDS, n.d.). Supportive treatments, such as blood transfusions, pain management, and bone-strengthening medications, may also be used (Mayo Clinic, n.d.).
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Ethical Implication</h2>
+        <p>
+          Gaucher’s Disease raises ethical concerns due to the high cost of treatment and unequal healthcare access (NORD, n.d.). Enzyme replacement therapy is life-changing for many patients, but it is not affordable for all families. Limited access to genetic testing and specialized medical care can also delay diagnosis (MedlinePlus Genetics, n.d.). Genetic counseling may also cause emotional stress and stigma among families. Ethical healthcare practice requires genetic testing and counseling to be done with informed consent and respect (MedlinePlus Genetics, n.d.).
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Quick Facts Section -->
+  <div class="quick-facts">
+    <div class="container">
+      <h2>Quick Facts at a Glance</h2>
+      <div class="facts-grid">
+        
+        <div class="fact-card">
+          <div class="fact-icon">🧬</div>
+          <h3>Genetic Inheritance</h3>
+          <p>Autosomal recessive inheritance—requires mutations from both parents</p>
+        </div>
+
+        <div class="fact-card">
+          <div class="fact-icon">📊</div>
+          <h3>Prevalence</h3>
+          <p>Approximately 1 in 60,000 people worldwide are affected</p>
+        </div>
+
+        <div class="fact-card">
+          <div class="fact-icon">⚗️</div>
+          <h3>Key Enzyme</h3>
+          <p>Glucocerebrosidase deficiency or malfunction</p>
+        </div>
+
+        <div class="fact-card">
+          <div class="fact-icon">🩸</div>
+          <h3>Main Effect</h3>
+          <p>Accumulation of glucocerebroside (fatty lipids) in cells</p>
+        </div>
+
+        <div class="fact-card">
+          <div class="fact-icon">🏥</div>
+          <h3>Modern Treatment</h3>
+          <p>Enzyme Replacement Therapy (ERT) and Substrate Reduction Therapy (SRT)</p>
+        </div>
+
+        <div class="fact-card">
+          <div class="fact-icon">🔬</div>
+          <h3>Disease Classification</h3>
+          <p>Lysosomal storage disorder affecting organs, bones, and blood cells</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Lysosome Rescue: Gaucher Crisis</strong></p>
+      <p>An Interactive Educational Web Game for Biology Students</p>
+      <div class="footer-credits">
+        <p>🧪 STEM Education Project | Cellular and Molecular Biology</p>
+        <p style="margin-top: 10px;">Created with ❤️ for Science Education</p>
+        <p style="margin-top: 15px; color: #4a5f7f;">© 2026 Lysosome Rescue Project</p>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: #3a5f7f; border-top: 1px solid rgba(0, 255, 204, 0.1); padding-top: 15px;">
+          <strong>Created by:</strong> Martin Saquilayan, Angelo Gi Marx Rico, Jonathan Carag
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

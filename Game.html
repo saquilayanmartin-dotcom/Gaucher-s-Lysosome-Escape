@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lysosome Rescue: Game - Educational Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1628 0%, #0c2b3e 50%, #051a2a 100%);
+      color: #d0e8ff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: linear-gradient(90deg, rgba(10, 22, 40, 0.95), rgba(12, 43, 62, 0.95));
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
+      z-index: 100;
+    }
+
+    nav .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      height: 45px;
+      width: auto;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #a0d8ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .game-section {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, rgba(0, 204, 204, 0.05) 0%, rgba(0, 100, 150, 0.05) 100%);
+      border-top: 2px solid rgba(0, 255, 204, 0.2);
+      border-bottom: 2px solid rgba(0, 255, 204, 0.2);
+      min-height: 100vh;
+    }
+
+    .game-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #00ffcc;
+      margin-bottom: 50px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+    }
+
+    .game-container {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(12, 43, 62, 0.3));
+      border: 2px solid rgba(0, 255, 204, 0.3);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.1);
+    }
+
+    .screen {
+      display: none;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(12, 43, 62, 0.4));
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .screen h2 {
+      color: #00ffcc;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+    }
+
+    .screen p {
+      color: #c0deff;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .screen ul {
+      text-align: left;
+      max-width: 700px;
+      margin: 0 auto 20px;
+      padding-left: 20px;
+    }
+
+    .screen li {
+      margin-bottom: 12px;
+      color: #c0deff;
+    }
+
+    .menu-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 14px 24px;
+      border: 2px solid #00ffcc;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ccaa, #00ffcc);
+      color: #051a2a;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #00ffcc, #00ddff);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 255, 204, 0.5);
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-around;
+      background: linear-gradient(90deg, rgba(0, 255, 204, 0.1), rgba(0, 170, 255, 0.1));
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(0, 255, 204, 0.3);
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+    }
+
+    .hud-item {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+    }
+
+    .meter {
+      margin: 15px auto;
+      width: 100%;
+      max-width: 700px;
+      text-align: left;
+    }
+
+    .meter label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+    }
+
+    progress {
+      width: 100%;
+      height: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(0, 255, 204, 0.3);
+    }
+
+    progress::-webkit-progress-bar {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    progress::-webkit-progress-value {
+      background: linear-gradient(90deg, #ff6b6b, #ff1744);
+      box-shadow: 0 0 15px rgba(255, 23, 68, 0.5);
+    }
+
+    progress::-moz-progress-bar {
+      background: linear-gradient(90deg, #ff6b6b, #ff1744);
+    }
+
+    #meterValue {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    canvas {
+      background: radial-gradient(circle at 50% 50%, #1a4d6d, #051a2a);
+      border: 3px solid rgba(0, 255, 204, 0.4);
+      border-radius: 14px;
+      margin: 20px auto;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      display: block;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+      aspect-ratio: 16 / 9;
+    }
+
+    .controls-hint {
+      text-align: center;
+      margin-top: 20px;
+      opacity: 0.85;
+      font-size: 1rem;
+      color: #a0d8ff;
+    }
+
+    footer {
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+      border-top: 2px solid rgba(0, 255, 204, 0.2);
+      padding: 50px 20px 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer p {
+      color: #7a9fbf;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .game-container {
+        padding: 20px;
+      }
+
+      .hud {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-title">
+        <!-- school logo removed -->
+        🧬 Lysosome Rescue
+      </div>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./Game.html">Play Game</a></li>
+        <li><a href="./Quiz.html">Quiz</a></li>
+        <li><a href="./info.html">Learn More</a></li>
+        <li><a href="./references.html">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Game Section -->
+  <div class="game-section">
+    <div class="container">
+      <h2>Play the Game</h2>
+      
+      <div class="game-container">
+        <!-- Main Menu -->
+        <section id="menuScreen" class="screen active">
+          <h2>Main Menu</h2>
+          <p>
+            In Gaucher's Disease, the lysosome cannot break down fatty waste properly.
+            Your mission is to act as the missing enzyme and stop waste buildup!
+          </p>
+          <div class="menu-buttons">
+            <button id="startBtn">Start Game</button>
+            <button id="instructionsBtn">Instructions</button>
+          </div>
+        </section>
+
+        <!-- Instructions Screen -->
+        <section id="instructionsScreen" class="screen">
+          <h2>How to Play</h2>
+          <div style="text-align: left; max-width: 700px; margin: 0 auto;">
+            <h3 style="color: #00ffcc; margin-top: 20px; margin-bottom: 15px; text-align: center;">🎮 Game Characters & Objects</h3>
+            <ul style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #00ffcc;">🧬 YOU (Enzyme):</b> The glucocerebrosidase enzyme at the bottom of the screen. You must move left and right to catch falling waste.</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #ff6b6b;">🔴 RED FALLING OBJECTS (Glucocerebroside):</b> Fatty waste particles falling from above. <b>TOUCH these red objects with your enzyme to collect them and prevent buildup</b>. Missing even one increases the Lysosome Storage Meter!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #00ff88;">🟢 GREEN POWERUP (ERT):</b> Enzyme Replacement Therapy. Collect to instantly clear ALL waste on screen and reset the storage meter to 0%!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #ffcc00;">🟡 YELLOW POWERUP (SRT):</b> Substrate Reduction Therapy. Collect to slow down waste production for a few seconds—gives you breathing room!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #ff9900;">🟠 AVOIDING FATS (Starting Round 2):</b> In rounds 2, 4, 6, etc., some orange-tinted fats will try to escape! Touch them before they leave the screen or they'll add extra storage buildup.</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 25px; margin-bottom: 15px; text-align: center;">📊 Game Mechanics</h3>
+            <ul style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 12px; color: #c0deff;">🔴 <b>Collect red waste by touching it</b> to keep the storage meter low.</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">📈 If you <b>miss red objects, the Lysosome Storage Meter increases</b>.</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">⚠️ When the meter reaches <b>100%, the cell fails and it's GAME OVER</b>!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">🎁 Every 3 rounds: Bonus round appears with extra rewards and meter resets!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">📍 At level 6: Unlock Endless Mode with both normal and avoiding fats mixed together!</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 25px; margin-bottom: 15px; text-align: center;">⌨️ Controls</h3>
+            <p style="color: #a0d8ff; text-align: center;"><b>Move Left:</b> ← Arrow or A | <b>Move Right:</b> → Arrow or D</p>
+          </div>
+          <button id="backToMenuBtn">Back to Menu</button>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="gameScreen" class="screen">
+          <div class="hud">
+            <div class="hud-item">Score: <span id="score">0</span></div>
+            <div class="hud-item">Level: <span id="level">1</span></div>
+            <div class="hud-item">Time: <span id="time">30</span>s</div>
+          </div>
+
+          <div class="meter">
+            <label for="storageMeter">Lysosome Storage Meter</label>
+            <progress id="storageMeter" value="0" max="100"></progress>
+            <span id="meterValue">0%</span>
+          </div>
+
+          <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+          <div class="controls-hint">
+            Move: ⬅️ ➡️ or A / D | Collect Waste | Use Powerups
+          </div>
+        </section>
+
+        <!-- Fact Screen -->
+        <section id="factScreen" class="screen">
+          <h2>Science Break!</h2>
+          <p id="factText"></p>
+          <button id="nextLevelBtn">Continue</button>
+        </section>
+
+        <!-- Game Over Screen -->
+        <section id="gameOverScreen" class="screen">
+          <h2>Game Over</h2>
+          <p>The lysosome is overloaded with fat waste, causing cellular dysfunction.</p>
+          <p>Your Final Score: <b><span id="finalScore">0</span></b></p>
+          <div class="menu-buttons">
+            <button id="restartBtn">Restart</button>
+            <button id="menuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Lysosome Rescue: Gaucher Crisis</strong></p>
+      <p>An Interactive Educational Web Game for Biology Students</p>
+      <div style="color: #5a7f9f; font-size: 0.9rem; margin-top: 15px;">
+        <p>🧪 STEM Education Project | Cellular and Molecular Biology</p>
+        <p style="margin-top: 10px;">Created with ❤️ for Science Education</p>
+        <p style="margin-top: 15px; color: #4a5f7f;">© 2026 Lysosome Rescue Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

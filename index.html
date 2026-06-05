@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lysosome Rescue: Gaucher Crisis - Educational Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1628 0%, #0c2b3e 50%, #051a2a 100%);
+      color: #d0e8ff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: linear-gradient(90deg, rgba(10, 22, 40, 0.95), rgba(12, 43, 62, 0.95));
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
+      z-index: 100;
+    }
+
+    nav .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      height: 45px;
+      width: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #a0d8ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, rgba(0, 255, 204, 0.08) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(120deg, #00ffcc, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #a0d8ff;
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border: 2px solid #00ffcc;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ccaa, #00ffcc);
+      color: #051a2a;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #00ffcc, #00ddff);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 255, 204, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #00ffcc;
+      border: 2px solid #00ffcc;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 255, 204, 0.1);
+      color: #00ddff;
+      border-color: #00ddff;
+    }
+
+    /* Info Cards Section */
+    .info-section {
+      padding: 80px 20px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 255, 204, 0.02) 100%);
+    }
+
+    .info-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #00ffcc;
+      margin-bottom: 60px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(0, 170, 255, 0.1));
+      border: 2px solid rgba(0, 255, 204, 0.4);
+      border-radius: 14px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.05);
+    }
+
+    .info-card:hover {
+      background: linear-gradient(135deg, rgba(0, 255, 204, 0.2), rgba(0, 170, 255, 0.2));
+      border-color: #00ffcc;
+      transform: translateY(-8px);
+      box-shadow: 0 8px 30px rgba(0, 255, 204, 0.2);
+    }
+
+    .info-card h3 {
+      color: #00ffcc;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+    }
+
+    .info-card p {
+      color: #a0d8ff;
+      line-height: 1.7;
+    }
+
+    .info-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    /* Game Section */
+    .game-section {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, rgba(0, 204, 204, 0.05) 0%, rgba(0, 100, 150, 0.05) 100%);
+      border-top: 2px solid rgba(0, 255, 204, 0.2);
+      border-bottom: 2px solid rgba(0, 255, 204, 0.2);
+    }
+
+    .game-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #00ffcc;
+      margin-bottom: 50px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+    }
+
+    .game-container {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(12, 43, 62, 0.3));
+      border: 2px solid rgba(0, 255, 204, 0.3);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.1);
+    }
+
+    /* Game UI */
+    .hud {
+      display: flex;
+      justify-content: space-around;
+      background: linear-gradient(90deg, rgba(0, 255, 204, 0.1), rgba(0, 170, 255, 0.1));
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(0, 255, 204, 0.3);
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+    }
+
+    .hud-item {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+    }
+
+    .meter {
+      margin: 15px auto;
+      width: 100%;
+      max-width: 700px;
+      text-align: left;
+    }
+
+    .meter label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+    }
+
+    progress {
+      width: 100%;
+      height: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(0, 255, 204, 0.3);
+    }
+
+    progress::-webkit-progress-bar {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    progress::-webkit-progress-value {
+      background: linear-gradient(90deg, #ff6b6b, #ff1744);
+      box-shadow: 0 0 15px rgba(255, 23, 68, 0.5);
+    }
+
+    progress::-moz-progress-bar {
+      background: linear-gradient(90deg, #ff6b6b, #ff1744);
+    }
+
+    #meterValue {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    canvas {
+      background: radial-gradient(circle at 50% 50%, #1a4d6d, #051a2a);
+      border: 3px solid rgba(0, 255, 204, 0.4);
+      border-radius: 14px;
+      margin: 20px auto;
+      width: 100%;
+      max-width: 900px;
+      display: block;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+    }
+
+    .controls-hint {
+      text-align: center;
+      margin-top: 20px;
+      opacity: 0.85;
+      font-size: 1rem;
+      color: #a0d8ff;
+    }
+
+    /* Screen sections */
+    .screen {
+      display: none;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(12, 43, 62, 0.4));
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .screen h2 {
+      color: #00ffcc;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+    }
+
+    .screen p {
+      color: #c0deff;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .screen ul {
+      text-align: left;
+      max-width: 700px;
+      margin: 0 auto 20px;
+      padding-left: 20px;
+    }
+
+    .screen li {
+      margin-bottom: 12px;
+      color: #c0deff;
+    }
+
+    .menu-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 14px 24px;
+      border: 2px solid #00ffcc;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ccaa, #00ffcc);
+      color: #051a2a;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #00ffcc, #00ddff);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 255, 204, 0.5);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+      border-top: 2px solid rgba(0, 255, 204, 0.2);
+      padding: 50px 20px 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer p {
+      color: #7a9fbf;
+      margin-bottom: 10px;
+    }
+
+    .footer-credits {
+      color: #5a7f9f;
+      font-size: 0.9rem;
+      margin-top: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      nav ul {
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-container {
+        padding: 20px;
+      }
+
+      .hud {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 50px 20px 40px;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      canvas {
+        border-radius: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-title">
+        <!-- school logo removed -->
+        🧬 Lysosome Rescue
+      </div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="./Game.html">Play Game</a></li>
+        <li><a href="./Quiz.html">Quiz</a></li>
+        <li><a href="./info.html">Learn More</a></li>
+        <li><a href="./references.html">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero" id="home">
+    <div class="container">
+      <h1>Lysosome Rescue: Gaucher Crisis</h1>
+      <p>An interactive educational game that teaches you about Gaucher's Disease through engaging gameplay and scientific exploration</p>
+      <div class="cta-buttons">
+        <a id="heroPlayBtn" href="#game" class="btn">Start Playing Now</a>
+        <a href="./info.html" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Cards Section -->
+  <div class="info-section">
+    <div class="container">
+      <h2>What You'll Learn</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="icon">🧬</div>
+          <h3>Genetic Disorders</h3>
+          <p>Understand how mutations in the GBA gene lead to enzyme deficiency and disease.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🔬</div>
+          <h3>Cell Biology</h3>
+          <p>Explore lysosomal function and how cellular waste management breaks down in Gaucher's Disease.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">⚗️</div>
+          <h3>Enzyme Replacement</h3>
+          <p>Learn about modern treatments like ERT and SRT that help patients manage this rare disease.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🏥</div>
+          <h3>Clinical Impact</h3>
+          <p>Discover how Gaucher's Disease affects multiple organ systems and quality of life.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🧪</div>
+          <h3>Molecular Biology</h3>
+          <p>Explore protein structure, enzyme kinetics, and how substrate accumulation affects cellular function at the molecular level.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon">🔭</div>
+          <h3>Research & Innovation</h3>
+          <p>Learn about cutting-edge treatments, gene therapy approaches, and ongoing clinical research to improve patient outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Section -->
+  <div class="game-section" id="game">
+    <div class="container">
+      <h2>Play the Game</h2>
+      
+      <div class="game-container">
+        <!-- Main Menu -->
+        <section id="menuScreen" class="screen active">
+          <h2>Main Menu</h2>
+          <p>
+            In Gaucher's Disease, the lysosome cannot break down fatty waste properly.
+            Your mission is to act as the missing enzyme and stop waste buildup!
+          </p>
+          <p>
+            Progress through levels 1–10: every 2 rounds, some fats try to avoid capture; every 3 rounds, a bonus score round appears; round 10 lets you choose endless mode with normal and avoiding fats together.
+          </p>
+          <div class="menu-buttons">
+            <button id="startBtn">Start Game</button>
+            <button id="instructionsBtn">Instructions</button>
+          </div>
+        </section>
+
+        <!-- Instructions Screen -->
+        <section id="instructionsScreen" class="screen">
+          <h2>How to Play</h2>
+          <div style="text-align: left; max-width: 700px; margin: 0 auto;">
+            <h3 style="color: #00ffcc; margin-top: 20px; margin-bottom: 15px; text-align: center;">🎮 Game Characters & Objects</h3>
+            <ul style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #00ffcc;">🧬 YOU (Enzyme):</b> The glucocerebrosidase enzyme at the bottom of the screen. You must move left and right to catch falling waste.</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #ff6b6b;">🔴 RED FALLING OBJECTS (Glucocerebroside):</b> Fatty waste particles falling from above. <b>TOUCH these red objects with your enzyme to collect them and prevent buildup</b>. Missing even one increases the Lysosome Storage Meter!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #00ff88;">🟢 GREEN POWERUP (ERT):</b> Enzyme Replacement Therapy. Collect to instantly clear ALL waste on screen and reset the storage meter to 0%!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #ffcc00;">🟡 YELLOW POWERUP (SRT):</b> Substrate Reduction Therapy. Collect to slow down waste production for a few seconds—gives you breathing room!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;"><b style="color: #ff9900;">🟠 AVOIDING FATS (Starting Round 2):</b> In rounds 2, 4, 6, etc., some orange-tinted fats will try to escape! Touch them before they leave the screen or they'll add extra storage buildup.</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 25px; margin-bottom: 15px; text-align: center;">📊 Game Mechanics</h3>
+            <ul style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 12px; color: #c0deff;">🔴 <b>Collect red waste by touching it</b> to keep the storage meter low.</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">📈 If you <b>miss red objects, the Lysosome Storage Meter increases</b>.</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">⚠️ When the meter reaches <b>100%, the cell fails and it's GAME OVER</b>!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">🎁 Every 3 rounds: Bonus round appears with extra rewards and meter resets!</li>
+              <li style="margin-bottom: 12px; color: #c0deff;">📍 At level 6: Unlock Endless Mode with both normal and avoiding fats mixed together!</li>
+            </ul>
+
+            <h3 style="color: #00ffcc; margin-top: 25px; margin-bottom: 15px; text-align: center;">⌨️ Controls</h3>
+            <p style="color: #a0d8ff; text-align: center;"><b>Move Left:</b> ← Arrow or A | <b>Move Right:</b> → Arrow or D</p>
+          </div>
+          <button id="backToMenuBtn">Back to Menu</button>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="gameScreen" class="screen">
+          <div class="hud">
+            <div class="hud-item">Score: <span id="score">0</span></div>
+            <div class="hud-item">Level: <span id="level">1</span></div>
+            <div class="hud-item">Time: <span id="time">30</span>s</div>
+            <div class="hud-item">Lives: <span id="lives">3</span></div>
+          </div>
+
+          <div class="meter">
+            <label for="storageMeter">Lysosome Storage Meter</label>
+            <progress id="storageMeter" value="0" max="100"></progress>
+            <span id="meterValue">0%</span>
+          </div>
+
+          <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+          <div class="controls-hint">
+            Move: ⬅️ ➡️ or A / D | Collect Waste | Use Powerups
+          </div>
+        </section>
+
+        <!-- Fact Screen -->
+        <section id="factScreen" class="screen">
+          <h2>Science Break!</h2>
+          <p id="factText"></p>
+          <button id="nextLevelBtn">Continue</button>
+        </section>
+
+        <!-- Game Over Screen -->
+        <section id="gameOverScreen" class="screen">
+          <h2>Game Over</h2>
+          <p>The lysosome is overloaded with fat waste, causing cellular dysfunction.</p>
+          <p>Your Final Score: <b><span id="finalScore">0</span></b></p>
+          <div class="menu-buttons">
+            <button id="restartBtn">Restart</button>
+            <button id="menuBtn">Main Menu</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Section -->
+  <div id="quiz-section" style="padding: 80px 20px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 237, 78, 0.05) 100%); border-top: 2px solid rgba(255, 215, 0, 0.2); border-bottom: 2px solid rgba(255, 215, 0, 0.2);">
+    <div class="container">
+      <h2 style="text-align: center; font-size: 2.5rem; color: #ffd700; margin-bottom: 50px; text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);">📚 Knowledge Quiz</h2>
+      
+      <div id="quizWrapper" style="max-width: 900px; margin: 0 auto;">
+        <!-- Quiz Screen -->
+        <div id="quizMainScreen" style="display: block;">
+          <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 237, 78, 0.1)); border: 2px solid rgba(255, 215, 0, 0.3); border-radius: 14px; padding: 40px;">
+            <h3 style="color: #ffd700; text-align: center; margin-bottom: 25px; font-size: 1.5rem;">Gaucher's Disease & Lysosomes Quiz</h3>
+            <p style="text-align: center; color: #a0d8ff; margin-bottom: 30px; font-size: 1rem;">Test your understanding of the disease, biology, and treatments!</p>
+            
+            <div id="quizContent" style="text-align: left;">
+              <div id="questionContainer" style="margin-bottom: 25px;">
+                <p id="questionText" style="margin-bottom: 20px; font-size: 1.1rem; color: #ffd700;"></p>
+                <div id="optionsContainer"></div>
+              </div>
+              <div style="margin-top: 25px;">
+                <span style="color: #a0d8ff; font-size: 0.95rem;">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">25</span></span>
+              </div>
+              <div style="margin-top: 20px; padding: 15px; background: rgba(255, 215, 0, 0.05); border-left: 3px solid #ffd700; border-radius: 6px;">
+                <p style="font-size: 0.9rem; color: #d0d8ff;" id="feedbackText"></p>
+              </div>
+              <div style="text-align: right; margin-top: 20px;">
+                <button id="nextQuestionBtn" style="padding: 12px 28px;">Next Question</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Results Screen -->
+        <div id="quizResultsScreen" style="display: none;">
+          <div style="background: linear-gradient(135deg, rgba(0, 255, 100, 0.1), rgba(0, 200, 150, 0.1)); border: 2px solid rgba(0, 255, 100, 0.3); border-radius: 14px; padding: 40px; text-align: center;">
+            <h3 style="color: #00ffcc; margin-bottom: 20px; font-size: 1.5rem;">Quiz Complete! 🎓</h3>
+            <p style="font-size: 1.4rem; margin: 20px 0; color: #a0d8ff;">Your Score: <span id="quizScore" style="color: #ffd700; font-weight: bold; font-size: 1.6rem;">0</span>/<span id="quizTotal">25</span></p>
+            <p style="font-size: 1rem; color: #a0d8ff; margin-bottom: 10px;" id="quizPercentage"></p>
+            <p id="quizMessage" style="margin: 25px 0; font-size: 1rem; color: #00ffcc;"></p>
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 30px;">
+              <button id="retakeQuizBtn" style="padding: 14px 28px;">Retake Quiz</button>
+              <button id="backToHomeBtn" style="padding: 14px 28px; background: transparent; color: #ffd700; border: 2px solid #ffd700;">Back to Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Lysosome Rescue: Gaucher Crisis</strong></p>
+      <p>An Interactive Educational Web Game for Biology Students</p>
+      <div class="footer-credits">
+        <p>🧪 STEM Education Project | Cellular and Molecular Biology</p>
+        <p style="margin-top: 10px;">Created with ❤️ for Science Education</p>
+        <p style="margin-top: 15px; color: #4a5f7f;">© 2026 Lysosome Rescue Project</p>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: #3a5f7f; border-top: 1px solid rgba(0, 255, 204, 0.1); padding-top: 15px;">
+          <strong>Created by:</strong> Martin Saquilayan, Angelo Gi Marx Rico, Jonathan Carag
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Connect hero button to game start
+    const heroPlayBtn = document.getElementById("heroPlayBtn");
+    if (heroPlayBtn) {
+      heroPlayBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        document.getElementById("menuScreen").classList.add("active");
+        document.getElementById("startBtn").click();
+        document.querySelector("#game").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  </script>
+</body>
+</html>

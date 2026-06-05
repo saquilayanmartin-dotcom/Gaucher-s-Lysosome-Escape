@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>References - Gaucher's Disease Educational Resources</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1628 0%, #0c2b3e 50%, #051a2a 100%);
+      color: #d0e8ff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: linear-gradient(90deg, rgba(10, 22, 40, 0.95), rgba(12, 43, 62, 0.95));
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.1);
+      z-index: 100;
+    }
+
+    nav .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      height: 45px;
+      width: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #a0d8ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+    nav a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00ffcc, #00aaff);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(180deg, rgba(0, 255, 204, 0.05) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      background: linear-gradient(120deg, #00ffcc, #00aaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #a0d8ff;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 60px 20px;
+    }
+
+    .reference-section {
+      margin-bottom: 60px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(12, 43, 62, 0.3));
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0, 255, 204, 0.05);
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reference-section h2 {
+      font-size: 2rem;
+      color: #00ffcc;
+      margin-bottom: 30px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+      border-left: 4px solid #00ffcc;
+      padding-left: 15px;
+    }
+
+    .reference-section p {
+      color: #c0deff;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+
+    /* Reference List */
+    .references-list {
+      list-style: none;
+    }
+
+    .references-list li {
+      background: linear-gradient(135deg, rgba(0, 255, 204, 0.08), rgba(0, 170, 255, 0.08));
+      border-left: 4px solid #00aaff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      color: #a0d8ff;
+      line-height: 1.8;
+      transition: all 0.3s ease;
+    }
+
+    .references-list li:hover {
+      background: linear-gradient(135deg, rgba(0, 255, 204, 0.15), rgba(0, 170, 255, 0.15));
+      border-left-color: #00ffcc;
+      transform: translateX(5px);
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+    }
+
+    .references-list em {
+      color: #00ddff;
+      font-style: italic;
+    }
+
+    .references-list strong {
+      color: #00ffcc;
+    }
+
+    /* Link styling */
+    a {
+      color: #00aaff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: #00ffcc;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+      border-top: 2px solid rgba(0, 255, 204, 0.2);
+      padding: 50px 20px 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer p {
+      color: #7a9fbf;
+      margin-bottom: 10px;
+    }
+
+    .footer-credits {
+      color: #5a7f9f;
+      font-size: 0.9rem;
+      margin-top: 15px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .reference-section {
+        padding: 25px;
+      }
+
+      .reference-section h2 {
+        font-size: 1.5rem;
+      }
+
+      nav .nav-container {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .references-list li {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .reference-section {
+        margin-bottom: 40px;
+      }
+
+      .reference-section h2 {
+        font-size: 1.2rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .references-list li {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-title">
+        <!-- school logo removed -->
+        🧬 Lysosome Rescue
+      </div>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./Game.html">Play Game</a></li>
+        <li><a href="./Quiz.html">Quiz</a></li>
+        <li><a href="./info.html">Disease Info</a></li>
+        <li><a href="./references.html">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="container">
+      <h1>Research References</h1>
+      <p>Scientific sources and educational resources about Gaucher's Disease and lysosomal storage disorders</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="content">
+
+      <!-- References -->
+      <div class="reference-section">
+        <h2>📚 References</h2>
+        <ul class="references-list">
+          <li>
+            Alberts, B., Johnson, A., Lewis, J., Morgan, D., Raff, M., Roberts, K., & Walter, P. (2022). <em>Molecular biology of the cell (7th ed.)</em>. Garland Science.
+          </li>
+          <li>
+            Ballabio, A., & Bonifacino, J. S. (2020). Lysosomes as dynamic regulators of cell and organismal homeostasis. <em>Nature Reviews Molecular Cell Biology</em>, 21(2), 101–118. <a href="https://doi.org/10.1038/s41580-019-0185-4" target="_blank">https://doi.org/10.1038/s41580-019-0185-4</a>
+          </li>
+          <li>
+            Grabowski, G. A. (2012). Gaucher disease and other storage disorders. <em>Hematology/Oncology Clinics of North America</em>, 26(4), 629–656. <a href="https://doi.org/10.1016/j.hoc.2012.04.002" target="_blank">https://doi.org/10.1016/j.hoc.2012.04.002</a>
+          </li>
+          <li>
+            Mayo Clinic. (n.d.). Gaucher disease. Mayo Foundation for Medical Education and Research. <a href="https://www.mayoclinic.org/diseases-conditions/gauchers-disease/symptoms-causes/syc-20355838" target="_blank">https://www.mayoclinic.org/diseases-conditions/gauchers-disease/symptoms-causes/syc-20355838</a>
+          </li>
+          <li>
+            MedlinePlus Genetics. (n.d.). Gaucher disease. U.S. National Library of Medicine. <a href="https://medlineplus.gov/genetics/condition/gaucher-disease/" target="_blank">https://medlineplus.gov/genetics/condition/gaucher-disease/</a>
+          </li>
+          <li>
+            National Institute of Neurological Disorders and Stroke. (n.d.). Gaucher disease information page. National Institutes of Health. <a href="https://www.ninds.nih.gov/health-information/disorders/gaucher-disease" target="_blank">https://www.ninds.nih.gov/health-information/disorders/gaucher-disease</a>
+          </li>
+          <li>
+            National Organization for Rare Disorders. (n.d.). Gaucher disease. <a href="https://rarediseases.org/rare-diseases/gaucher-disease/" target="_blank">https://rarediseases.org/rare-diseases/gaucher-disease/</a>
+          </li>
+          <li>
+            Platt, F. M., d’Azzo, A., Davidson, B. L., Neufeld, E. F., & Tifft, C. J. (2018). Lysosomal storage diseases. <em>Nature Reviews Disease Primers</em>, 4(1), 1–23. <a href="https://doi.org/10.1038/nrdp.2018.10" target="_blank">https://doi.org/10.1038/nrdp.2018.10</a>
+          </li>
+          <li>
+            Stirnemann, J., Belmatoug, N., Camou, F., Serratrice, C., Froissart, R., Caillaud, C., Levade, T., Astudillo, L., Serratrice, J., Brassier, A., & others. (2017). A review of Gaucher disease pathophysiology, clinical presentation, and treatments. <em>International Journal of Molecular Sciences</em>, 18(2), 441. <a href="https://doi.org/10.3390/ijms18020441" target="_blank">https://doi.org/10.3390/ijms18020441</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Additional Resources -->
+      <div class="reference-section">
+        <h2>💡 How to Use These References</h2>
+        <p>
+          These references are valuable resources for understanding Gaucher's Disease at multiple levels:
+        </p>
+        <ul style="margin-top: 15px; margin-left: 20px; color: #a0d8ff;">
+          <li style="margin-bottom: 10px;"><strong style="color: #00ffcc;">Government & Educational Resources:</strong> Provide accessible overviews of the disease, symptoms, and treatments.</li>
+          <li style="margin-bottom: 10px;"><strong style="color: #00ffcc;">Medical Center Resources:</strong> Offer clinical perspectives from leading medical institutions.</li>
+          <li style="margin-bottom: 10px;"><strong style="color: #00ffcc;">Genetic Resources:</strong> Explain the molecular basis and genetic inheritance patterns.</li>
+          <li><strong style="color: #00ffcc;">Peer-Reviewed Publications:</strong> Provide detailed scientific analysis for advanced study.</li>
+        </ul>
+        <p style="margin-top: 20px;">
+          Students are encouraged to explore these resources to deepen their understanding of Gaucher's Disease, lysosomal biology, and genetic disorders in general.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Lysosome Rescue: Gaucher Crisis</strong></p>
+      <p>An Interactive Educational Web Game for Biology Students</p>
+      <div class="footer-credits">
+        <p>🧪 STEM Education Project | Cellular and Molecular Biology</p>
+        <p style="margin-top: 10px;">Created with ❤️ for Science Education</p>
+        <p style="margin-top: 15px; color: #4a5f7f;">© 2026 Lysosome Rescue Project</p>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: #3a5f7f; border-top: 1px solid rgba(0, 255, 204, 0.1); padding-top: 15px;">
+          <strong>Created by:</strong> Martin Saquilayan, Angelo Gi Marx Rico, Jonathan Carag
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
